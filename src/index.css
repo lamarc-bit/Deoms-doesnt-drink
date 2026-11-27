@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f3f0e8;
+    color: #111111;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Subtle zine photocopy halftone & paper texture */
+.zine-halftone {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+.photo-grain {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.16) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+@keyframes photo-shake {
+  0%,
+  100% {
+    transform: scale(1.04) translateX(0px);
+  }
+  20% {
+    transform: scale(1.04) translateX(-6px);
+  }
+  40% {
+    transform: scale(1.04) translateX(6px);
+  }
+  60% {
+    transform: scale(1.04) translateX(-4px);
+  }
+  80% {
+    transform: scale(1.04) translateX(3px);
+  }
+}
+
+@keyframes photo-very-bad-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-photo-shake {
+  animation: photo-shake 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.animate-very-bad-flash {
+  animation: photo-very-bad-flash 280ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-photo-shake,
+  .animate-very-bad-flash {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Deoms Doesn't Drink",
+  "description": "A short top-down comedy puzzle game set on a Brussels street where you discover clues and find the one drink Deoms will willingly accept.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
